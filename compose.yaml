@@ -1,0 +1,14 @@
+services:
+  rabbitmq:
+  image: rabbitmq:4-management
+  ports:
+   -"5672:5672"
+   -"15672:15672"
+   enviorment:
+   RABBITMQ_DEFAULT_USER: labuser
+   RABBITMQ_DEFALT_PASS:  labpass
+   volumes:
+    - rabbitmq_data:/var/lib/rabbitmq
+
+  volumes:
+    rabbitmq_data:

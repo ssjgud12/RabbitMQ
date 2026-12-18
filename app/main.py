@@ -7,17 +7,13 @@ RABBIT_URL = os.getenv("RABBIT_URL", "amqp://labuser:labpass@localhost:5672/")
 
 app = FastAPI(title="RabbitMQ Lab 7")
 
-
-class OrderRequest(BaseModel):
-    order_id: int
-    product: str
-    quantity: int
-
 class OrderRequest(BaseModel):
     order_id: int
     product: str
     quantity: int
     delivery_method: str
+
+
 
 
 @app.post("/orders", status_code=200)
